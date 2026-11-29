@@ -1,4 +1,4 @@
-"""Draws the TubeGrab icon (red rounded square, white play button, download arrow) -> assets/tubegrab.ico"""
+"""Draws the Mownload icon (red rounded square, white play button, download arrow) -> assets/mownload.ico"""
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -30,6 +30,6 @@ d.rounded_rectangle([250, 880, S - 250, 930], radius=25, fill=(255, 255, 255, 21
 
 out = Path(__file__).parent / "assets"
 out.mkdir(exist_ok=True)
-img.save(out / "tubegrab.ico", sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)])
-img.resize((256, 256), Image.LANCZOS).save(out / "tubegrab.png")
-print("saved", out / "tubegrab.ico")
+img.save(out / "mownload.ico", sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)])
+img.resize((256, 256), Image.LANCZOS).save(out / "mownload.png")
+print("saved", out / "mownload.ico")

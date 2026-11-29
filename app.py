@@ -1,4 +1,4 @@
-"""TubeGrab - desktop video downloader: YouTube + 1000s of other websites, videos & playlists."""
+"""Mownload - desktop video downloader: YouTube + 1000s of other websites, videos & playlists."""
 from __future__ import annotations
 
 import io
@@ -20,11 +20,25 @@ from PIL import Image
 import engine
 from engine import QUALITY_CHOICES, Job, MediaInfo, fmt_bytes, fmt_time
 
-APP_NAME = "TubeGrab"
+APP_NAME = "Mownload"
 SETTINGS_FILE = Path(os.environ.get("APPDATA", Path.home())) / APP_NAME / "settings.json"
 QUEUE_FILE = SETTINGS_FILE.parent / "downloads.json"  # download list, restored on next start
 DEFAULT_DIR = str(Path.home() / "Downloads" / APP_NAME)
 DEFAULT_AT_ONCE = 2  # how many videos download at the same time (changeable in the window)
+
+
+def _migrate_old_name() -> None:
+    """The app used to be called TubeGrab: carry its settings and download list over once."""
+    old = SETTINGS_FILE.parent.parent / "TubeGrab"
+    if old.is_dir() and not SETTINGS_FILE.parent.exists():
+        try:
+            import shutil
+            shutil.copytree(old, SETTINGS_FILE.parent)
+        except Exception:
+            pass
+
+
+_migrate_old_name()
 
 ACCENT = "#e5383b"
 ACCENT_HOVER = "#ba181b"
@@ -182,7 +196,7 @@ class App(ctk.CTk):
         self.geometry("980x720")
         self.minsize(820, 600)
         try:  # window + taskbar icon
-            self.iconbitmap(str(engine.APP_DIR / "assets" / "tubegrab.ico"))
+            self.iconbitmap(str(engine.APP_DIR / "assets" / "mownload.ico"))
         except Exception:
             pass
 

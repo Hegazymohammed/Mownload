@@ -12,7 +12,7 @@ from typing import Callable
 
 import yt_dlp
 
-# When packaged as TubeGrab.exe (PyInstaller), bundled files live in sys._MEIPASS
+# When packaged as Mownload.exe (PyInstaller), bundled files live in sys._MEIPASS
 APP_DIR = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
 BIN_DIR = APP_DIR / "bin"
 
