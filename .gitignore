@@ -1,0 +1,12 @@
+# build output
+dist/
+build/
+*.spec
+
+# ffmpeg is copied here automatically (large binary, not committed)
+bin/
+
+# Python
+__pycache__/
+*.pyc
+.venv/

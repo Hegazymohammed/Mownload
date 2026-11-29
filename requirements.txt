@@ -1,0 +1,4 @@
+yt-dlp[default]
+customtkinter>=5.2
+pillow
+imageio-ffmpeg
