@@ -25,9 +25,13 @@
 
 ## Download & run (Windows)
 
-### Option 1: run the .exe
-Build it once (see [Build the .exe](#build-the-exe) below), then double-click
-`dist\TubeGrab\TubeGrab.exe`. You don't need Python to run it.
+### Option 1: download the ready-made app (easiest)
+1. Go to **[Releases](https://github.com/Hegazymohammed/TubeGrab/releases/latest)** and download
+   **`TubeGrab-v1.0.0-windows.zip`**.
+2. Right-click it, choose **Extract All…**, and keep the `TubeGrab` folder together.
+3. Double-click **`TubeGrab.exe`**. You don't need Python.
+
+If Windows shows "Windows protected your PC", click **More info → Run anyway**. The app is not code-signed.
 
 ### Option 2: run from source
 ```bash
