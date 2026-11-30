@@ -517,20 +517,7 @@ class App(ctk.CTk):
         self.dest_preview.configure(text="📁 Files go to:  " + os.path.normpath(self._final_dest()))
 
     def _quality_choices(self, info: MediaInfo) -> list[str]:
-        if info.kind == "playlist" or not info.heights:
-            return QUALITY_CHOICES
-        avail = []
-        for q in QUALITY_CHOICES:
-            if q.endswith("p") or "p (" in q:
-                h = int(q.split("p")[0])
-                if h <= max(info.heights) and any(x >= h * 0.9 for x in info.heights):
-                    avail.append(q)
-            else:
-                avail.append(q)
-        # Show the actual top resolution if it's unusual (e.g. 240p videos)
-        if len(avail) == 2:  # only Best + Audio
-            avail.insert(1, f"{max(info.heights)}p")
-        return avail
+        return quality_choices(info)
 
     def _render_playlist(self, info: MediaInfo):
         f = self.info_frame
@@ -732,6 +719,24 @@ class App(ctk.CTk):
             time.sleep(0.05)
         self._persist()
         self.destroy()
+
+
+def quality_choices(info: MediaInfo) -> list[str]:
+    """Quality options that make sense for this video (all of them for playlists)."""
+    if info.kind == "playlist" or not info.heights:
+        return list(QUALITY_CHOICES)
+    avail = []
+    for q in QUALITY_CHOICES:
+        if q.endswith("p") or "p (" in q:
+            h = int(q.split("p")[0])
+            if h <= max(info.heights) and any(x >= h * 0.9 for x in info.heights):
+                avail.append(q)
+        else:
+            avail.append(q)
+    # Show the actual top resolution if it's unusual (e.g. 240p videos)
+    if len(avail) == 2:  # only Best + Audio
+        avail.insert(1, f"{max(info.heights)}p")
+    return avail
 
 
 def _clean_error(e: Exception) -> str:
