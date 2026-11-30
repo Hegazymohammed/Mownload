@@ -18,6 +18,7 @@
 
 <p align="center">
   <a href="https://github.com/Hegazymohammed/Mownload/releases/latest"><b>⬇ Download for Windows</b></a>
+  &nbsp;·&nbsp; <a href="https://github.com/Hegazymohammed/Mownload-Android/releases/latest"><b>📱 Android app</b></a>
   &nbsp;·&nbsp; <a href="#features">Features</a>
   &nbsp;·&nbsp; <a href="#how-to-use">How to use</a>
   &nbsp;·&nbsp; <a href="#run-from-source">Run from source</a>
